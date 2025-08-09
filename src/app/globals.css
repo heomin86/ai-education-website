@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Minimalist 4-Color Educational System */
+    --background: 0 0% 100%;
+    --foreground: 220 13% 18%;
+    
+    /* Core 4-Color Palette */
+    --primary: 217 91% 60%;        /* Focus Blue */
+    --primary-foreground: 0 0% 98%;
+    --neutral: 220 13% 45%;        /* Educational Gray */
+    --neutral-foreground: 0 0% 98%;
+    --success: 142 71% 45%;        /* Action Green */
+    --success-foreground: 0 0% 98%;
+    --warning: 38 92% 50%;         /* Attention Orange */
+    --warning-foreground: 0 0% 98%;
+    
+    /* Neutral Scale (8px grid system) */
+    --neutral-50: 220 13% 97%;
+    --neutral-100: 220 13% 93%;
+    --neutral-200: 220 13% 87%;
+    --neutral-300: 220 13% 80%;
+    --neutral-400: 220 13% 65%;
+    --neutral-500: 220 13% 45%;
+    --neutral-600: 220 13% 35%;
+    --neutral-900: 220 13% 18%;
+    
+    /* Functional colors (simplified) */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Legacy support (mapped to 4-color system) */
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+    --secondary: 220 13% 93%;
+    --secondary-foreground: 220 13% 18%;
+    --muted: 220 13% 93%;
+    --muted-foreground: 220 13% 45%;
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 98%;
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 217 91% 60%;
+    --brand: 217 91% 60%;
+    --brand-foreground: 0 0% 98%;
+    --radius: 0.5rem;
+    
+    /* 8px Grid System Variables */
+    --spacing-1: 0.5rem;   /* 8px */
+    --spacing-2: 1rem;     /* 16px */
+    --spacing-3: 1.5rem;   /* 24px */
+    --spacing-4: 2rem;     /* 32px */
+    --spacing-5: 2.5rem;   /* 40px */
+    --spacing-6: 3rem;     /* 48px */
+    --spacing-8: 4rem;     /* 64px */
+    --spacing-10: 5rem;    /* 80px */
+    --spacing-12: 6rem;    /* 96px */
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    --brand: 262.1 83.3% 57.8%;
+    --brand-foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Minimalist utilities and accessibility */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* 4-Color System Utilities */
+  .bg-primary { background-color: hsl(var(--primary)); }
+  .bg-neutral { background-color: hsl(var(--neutral)); }
+  .bg-success { background-color: hsl(var(--success)); }
+  .bg-warning { background-color: hsl(var(--warning)); }
+  
+  .text-primary { color: hsl(var(--primary)); }
+  .text-neutral { color: hsl(var(--neutral)); }
+  .text-success { color: hsl(var(--success)); }
+  .text-warning { color: hsl(var(--warning)); }
+  
+  /* Neutral Scale Utilities */
+  .bg-neutral-50 { background-color: hsl(var(--neutral-50)); }
+  .bg-neutral-100 { background-color: hsl(var(--neutral-100)); }
+  .bg-neutral-200 { background-color: hsl(var(--neutral-200)); }
+  .bg-neutral-300 { background-color: hsl(var(--neutral-300)); }
+  .bg-neutral-400 { background-color: hsl(var(--neutral-400)); }
+  .bg-neutral-500 { background-color: hsl(var(--neutral-500)); }
+  .bg-neutral-600 { background-color: hsl(var(--neutral-600)); }
+  .bg-neutral-900 { background-color: hsl(var(--neutral-900)); }
+  
+  .text-neutral-300 { color: hsl(var(--neutral-300)); }
+  .text-neutral-400 { color: hsl(var(--neutral-400)); }
+  .text-neutral-500 { color: hsl(var(--neutral-500)); }
+  .text-neutral-600 { color: hsl(var(--neutral-600)); }
+  .text-neutral-900 { color: hsl(var(--neutral-900)); }
+  
+  .border-neutral-200 { border-color: hsl(var(--neutral-200)); }
+  .border-neutral-300 { border-color: hsl(var(--neutral-300)); }
+  
+  /* 8px Grid System Spacing */
+  .space-1 { margin: var(--spacing-1); }
+  .space-2 { margin: var(--spacing-2); }
+  .space-3 { margin: var(--spacing-3); }
+  .space-4 { margin: var(--spacing-4); }
+  .space-5 { margin: var(--spacing-5); }
+  .space-6 { margin: var(--spacing-6); }
+  .space-8 { margin: var(--spacing-8); }
+  .space-10 { margin: var(--spacing-10); }
+  .space-12 { margin: var(--spacing-12); }
+  
+  .p-space-1 { padding: var(--spacing-1); }
+  .p-space-2 { padding: var(--spacing-2); }
+  .p-space-3 { padding: var(--spacing-3); }
+  .p-space-4 { padding: var(--spacing-4); }
+  .p-space-5 { padding: var(--spacing-5); }
+  .p-space-6 { padding: var(--spacing-6); }
+  .p-space-8 { padding: var(--spacing-8); }
+  
+  /* Performance-optimized animations */
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out forwards;
+  }
+  
+  .animate-gentle-float {
+    animation: gentle-float 4s ease-in-out infinite;
+  }
+}
+
+/* Minimalist animation keyframes */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { 
+    opacity: 0; 
+    transform: translateY(24px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Accessibility and performance */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --neutral-300: 220 13% 70%;
+    --neutral-400: 220 13% 50%;
+    --primary: 217 91% 50%;
+  }
+}
